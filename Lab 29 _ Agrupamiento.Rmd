@@ -1,0 +1,57 @@
+---
+title: "Lab 29 _ Agrupamiento de datos"
+author: "Cony"
+date: "2025-10-06"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+Objetivo: sumar una cierta variable por ejemplo pci sumar dependiendo del grupo al que pertenece
+Alumna: Maria Concepcion García Pérez
+
+
+1.- Cargar paquetes
+
+```{r}
+library(data.table)
+library(dplyr)
+```
+
+2.- Cargar base de datos
+```{r}
+
+choose.files()
+```
+
+
+3.- Crear la data
+```{r}
+library(readr)
+data2013 <- read.csv("greenR_2013.csv")
+```
+
+
+4.-  Tabla de datos
+```{r}
+data2013 <- as.data.table(data2013)
+```
+
+
+5.- Ver la tipo de datos que sea data table
+```{r}
+class(data2013)
+
+```
+
+6.-  Crear el  data frame que se llame resultados
+
+```{r}
+resultados2013 <- data2013 %>% 
+  group_by(location_name) %>% 
+  summarise(suma_GCI_2013 = sum(GCI_2013, na.rm = T),
+            suma_GP_SINVCR = sum(GP_SINVCR, na.rm = T),
+            suma_GCP_2013 = sum(GCP_2013, na.rm = T),
+            count = n())
+```
+
